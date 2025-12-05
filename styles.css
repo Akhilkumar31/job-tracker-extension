@@ -1,0 +1,237 @@
+/* Main overlay container (holds full popup + bubble) */
+#jt-overlay-container {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 999999;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+/* Popup panel */
+#jt-overlay {
+    width: 360px;
+    max-width: 90vw;
+    padding: 20px;
+    background: #020617;
+    color: #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.8);
+    animation: jt-fade-in 0.25s ease-out;
+    box-sizing: border-box;
+}
+
+@keyframes jt-fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Header row (title + controls) */
+#jt-header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+}
+
+#jt-header-row h2 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+/* Header controls: wishlist icon + minimize */
+#jt-header-controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* Small wishlist heart icon */
+#jt-wishlist-btn {
+    width: 26px;
+    height: 26px;
+    border-radius: 999px;
+    border: 1px solid #475569;
+    background: #020617;
+    color: #e2e8f0;
+    font-size: 14px;
+    cursor: pointer;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#jt-wishlist-btn:hover {
+    background: #0f172a;
+}
+
+/* Active (added to wishlist) state */
+#jt-wishlist-btn.jt-heart--active {
+    background: #ef4444;
+    border-color: #ef4444;
+    color: #fee2e2;
+}
+
+/* Minimize button */
+#jt-minimize {
+    border: none;
+    background: transparent;
+    color: #94a3b8;
+    cursor: pointer;
+    font-size: 16px;
+    padding: 2px 8px;
+    border-radius: 6px;
+    line-height: 1;
+}
+
+#jt-minimize:hover {
+    background: rgba(148, 163, 184, 0.15);
+}
+
+/* Status row (messages like "Added to wishlist") */
+#jt-status-row {
+    font-size: 11px;
+    color: #a5b4fc;
+    min-height: 14px;
+    margin-bottom: 8px;
+}
+
+/* Form layout */
+#jt-form-section {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* Input group */
+.jt-field-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.jt-field-group label {
+    font-size: 12px;
+    color: #cbd5f5;
+}
+
+#jt-company,
+#jt-role,
+#jt-notes {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 8px 10px;
+    border-radius: 6px;
+    border: 1px solid #334155;
+    background: #0f172a;
+    color: #e2e8f0;
+    font-size: 13px;
+}
+
+#jt-notes {
+    min-height: 60px;
+    resize: vertical;
+}
+
+/* Resume upload */
+#jt-resume {
+    width: 100%;
+    font-size: 12px;
+    color: #e2e8f0;
+}
+
+/* Action buttons */
+#jt-overlay-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+#jt-overlay-actions button {
+    min-width: 90px;
+    padding: 7px 14px;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+/* Cancel / close */
+#jt-cancel {
+    background: transparent;
+    border-color: #334155;
+    color: #e2e8f0;
+}
+
+#jt-cancel:hover {
+    background: rgba(15, 23, 42, 0.9);
+}
+
+/* Primary save button */
+#jt-save {
+    background: #3b82f6;
+    border-color: #3b82f6;
+    color: #0b1120;
+    font-weight: 600;
+}
+
+#jt-save:hover {
+    background: #2563eb;
+    border-color: #2563eb;
+}
+
+/* Collapsed bubble button */
+#jt-overlay-bubble {
+    width: 48px;
+    height: 48px;
+    border-radius: 999px;
+    border: none;
+    background: #0f172a;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.8);
+    padding: 0;
+    color: #e2e8f0;
+    font-weight: 700;
+    font-size: 14px;
+}
+
+#jt-overlay-bubble img {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+}
+
+#jt-overlay-bubble:hover {
+    transform: scale(1.07);
+}
+
+/* Hidden state when overlay is suppressed */
+#jt-overlay-container[data-jt-suppressed="true"] #jt-overlay {
+    display: none;
+}
+
+#jt-overlay-container[data-jt-suppressed="true"] #jt-overlay-bubble {
+    display: flex;
+}
+
+/* When overlay is visible, bubble is still shown (for quick collapse) */
+#jt-overlay-container:not([data-jt-suppressed="true"]) #jt-overlay-bubble {
+    display: flex;
+}
